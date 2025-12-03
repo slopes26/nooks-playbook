@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDR Phone Connect Playbook</title>
+    
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'dark-berry-900': '#4A0039',
+                        'berry-800': '#7A005D',
+                        'light-berry-300': '#EAB8F2',
+                        'sand-50': '#F9F6F3',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F9F6F3;
+        }
+        @media print {
+            body {
+                background-color: white;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-show {
+                display: block !important;
+            }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .page-break {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        
+        const Icon = ({ name, size = 20, className }) => {
+            useEffect(() => {
+                lucide.createIcons();
+            }, [name]);
+            return <i data-lucide={name} width={size} height={size} className={className}></i>;
+        };
+
+        const App = () => {
+            const handlePrint = () => {
+                window.print();
+            };
+
+            return (
+                <div className="min-h-screen bg-sand-50 p-4 md:p-8 font-sans text-slate-800 print:bg-white print:p-0">
+                
+                {/* Navigation / Controls - Hidden on Print */}
+                <div className="max-w-6xl mx-auto mb-6 flex justify-between items-center no-print">
+                    <h1 className="text-xl font-bold text-dark-berry-900">SDR Enablement Resources</h1>
+                    <button 
+                    onClick={handlePrint}
+                    className="flex items-center gap-2 bg-dark-berry-900 text-white px-4 py-2 rounded-lg hover:bg-berry-800 transition-colors shadow-sm font-medium"
+                    >
+                    <Icon name="printer" size={18} />
+                    <span>Print Playbook</span>
+                    </button>
+                </div>
+
+                {/* Main Card Content */}
+                <div className="max-w-6xl mx-auto bg-white rounded-xl shadow-xl overflow-hidden print:shadow-none print:max-w-none border border-slate-200">
+                    
+                    {/* Header Section */}
+                    <div className="bg-dark-berry-900 text-white p-6 md:p-8 border-b-4 border-berry-800">
+                        <div className="flex flex-col md:flex-row justify-between items-start gap-6">
+                            <div className="flex-1">
+                                <div className="flex items-center gap-2 text-light-berry-300 mb-2">
+                                    <Icon name="phone-call" size={18} />
+                                    <span className="text-sm font-bold tracking-wider uppercase">Live Connect Strategy</span>
+                                </div>
+                                <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">
+                                    SDR Phone Connect Playbook
+                                </h1>
+                                <p className="text-sand-50 opacity-90 text-lg font-medium">
+                                    Nooks numbers, area codes, and city filters
+                                </p>
+                            </div>
+                            <div className="bg-berry-800/30 p-4 rounded-lg border border-berry-800 backdrop-blur-sm max-w-md">
+                                <h3 className="text-light-berry-300 font-bold text-sm uppercase mb-2">Primary Purpose</h3>
+                                <p className="text-white text-sm leading-relaxed">
+                                    Help every SDR increase live connects by choosing the right number, matching to prospect location, and using Smart Presence only where results improve.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* High Level Rules Banner */}
+                    <div className="bg-slate-50 p-6 md:p-8 border-b border-slate-200">
+                        <div className="flex items-center gap-2 mb-4">
+                            <div className="text-dark-berry-900"><Icon name="shield-alert" size={24} /></div>
+                            <h2 className="text-xl font-extrabold text-dark-berry-900">HIGH LEVEL RULES</h2>
+                        </div>
+                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <RuleCard text="Default to Smart Presence OFF for call blocks." />
+                            <RuleCard text="Build and maintain a “number bank” with 8-10 outbound numbers." />
+                            <RuleCard text="Match area code to prospect city whenever possible." />
+                            <RuleCard text="Use the Area Code Performance report to choose winning numbers." />
+                            <RuleCard text="Use Smart Presence only for specific 1:1 follow ups where it already worked." />
+                        </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-2">
+                        
+                        {/* LEFT COLUMN: Setup & Execution */}
+                        <div className="p-6 md:p-8 border-r border-slate-200 bg-white page-break">
+                            
+                            {/* Section 1 */}
+                            <Section 
+                                number="1"
+                                title="Set Up A Number Bank"
+                                icon="hash"
+                                goal="Always have several strong numbers available and retire weak ones fast."
+                            >
+                                <StepList items={[
+                                    "Add 8-10 outbound numbers in Nooks. Focus on large metros (Seattle, Denver, LA, Houston).",
+                                    "Track performance daily. Review connect rates in Nooks reporting. Low connect rate or spam label = bench it.",
+                                    "Keep replacements ready. If a number drops off, immediately add a new metro area code in the same region."
+                                ]} />
+                            </Section>
+
+                            {/* Section 2 */}
+                            <Section 
+                                number="2"
+                                title="Use Area Code Performance"
+                                icon="bar-chart-2"
+                                goal="Pick numbers based on data, not guesswork."
+                            >
+                                <StepList items={[
+                                    "Open Nooks Reporting > Select “Connects”.",
+                                    "Scroll to “Area code performance”. Compare outbound numbers (left) vs performance (right).",
+                                    "Filter by: User (you), Time (7/30 days), Segment (if needed).",
+                                    "Mark top performers. Pick top 2-3 codes with high connect rates and sufficient dials as your default blockers."
+                                ]} />
+                            </Section>
+
+                             {/* Section 3 */}
+                             <Section 
+                                number="3"
+                                title="Run City Based Call Blocks"
+                                icon="map-pin"
+                                goal="Call prospects from numbers which feel local."
+                            >
+                                <StepList items={[
+                                    "Group tasks by city. Filter Address City (e.g., Seattle) in Nooks or Outreach.",
+                                    "Choose the matching number. e.g., Seattle prospects = 206 number.",
+                                    "Turn Smart Presence OFF. Rely on the specific area code.",
+                                    "Rip a tight block. Call 30-40 prospects in that city.",
+                                    "Switch city, switch number. Move to next city group and repeat."
+                                ]} />
+                            </Section>
+
+                        </div>
+
+                        {/* RIGHT COLUMN: Strategy & Workflow */}
+                        <div className="p-6 md:p-8 bg-slate-50/50 page-break">
+                            
+                            {/* Section 4 */}
+                            <div className="mb-8">
+                                <div className="flex items-center gap-3 mb-4">
+                                    <div className="bg-dark-berry-900 text-white w-8 h-8 rounded flex items-center justify-center font-bold">4</div>
+                                    <h2 className="text-xl font-bold text-dark-berry-900">When to use Smart Presence</h2>
+                                </div>
+                                
+                                <div className="bg-white p-5 rounded-lg border border-slate-200 shadow-sm mb-4">
+                                    <div className="flex justify-between items-center mb-2">
+                                        <span className="font-bold text-slate-700">DEFAULT SETTING:</span>
+                                        <span className="bg-slate-200 text-slate-800 px-2 py-1 rounded text-xs font-bold uppercase">OFF</span>
+                                    </div>
+                                    <p className="text-sm text-slate-600 italic">Reason: Long Smart Presence runs led to fewer connects. Single strong local codes led to more.</p>
+                                </div>
+
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div className="bg-green-50 p-4 rounded border border-green-200">
+                                        <div className="flex items-center gap-2 mb-2 text-green-800 font-bold text-sm">
+                                            <Icon name="check-circle" size={16} /> GOOD USE CASES
+                                        </div>
+                                        <ul className="text-sm text-slate-700 space-y-2 list-disc list-inside">
+                                            <li>Known Smart Presence winner (prospect answered it before).</li>
+                                            <li>One-off strategic calls.</li>
+                                        </ul>
+                                    </div>
+                                    <div className="bg-red-50 p-4 rounded border border-red-200">
+                                        <div className="flex items-center gap-2 mb-2 text-red-800 font-bold text-sm">
+                                            <Icon name="x-circle" size={16} /> AVOID FOR
+                                        </div>
+                                        <ul className="text-sm text-slate-700 space-y-2 list-disc list-inside">
+                                            <li>Large call blocks where volume matters.</li>
+                                            <li>New prospects with no history.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Section 5 */}
+                            <Section 
+                                number="5"
+                                title="Daily Workflow Example"
+                                icon="calendar-clock"
+                                goal=""
+                            >
+                                <div className="space-y-4">
+                                    <div className="flex gap-3">
+                                        <div className="text-berry-800 mt-1"><Icon name="sun" size={18} /></div>
+                                        <div>
+                                            <span className="font-bold text-slate-900 block text-sm">Morning Setup</span>
+                                            <span className="text-sm text-slate-600">Check Area Code Performance. Bench low performers. Prepare city lists (Seattle, Denver, etc).</span>
+                                        </div>
+                                    </div>
+                                    <div className="flex gap-3">
+                                        <div className="text-berry-800 mt-1"><Icon name="phone" size={18} /></div>
+                                        <div>
+                                            <span className="font-bold text-slate-900 block text-sm">Call Blocks</span>
+                                            <ul className="text-sm text-slate-600 list-disc list-inside mt-1">
+                                                <li><strong>Block 1 (Seattle):</strong> SP Off. Best Seattle code. 30-40 calls.</li>
+                                                <li><strong>Block 2 (Denver):</strong> SP Off. Best Denver code. 30-40 calls.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div className="flex gap-3">
+                                        <div className="text-berry-800 mt-1"><Icon name="star" size={18} /></div>
+                                        <div>
+                                            <span className="font-bold text-slate-900 block text-sm">VIP & Follow Ups</span>
+                                            <span className="text-sm text-slate-600">Match number to city. Use SP only if it worked previously for that person.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </Section>
+
+                             {/* Section 6 */}
+                             <div className="mt-8">
+                                <div className="flex items-center gap-3 mb-4">
+                                    <div className="bg-dark-berry-900 text-white w-8 h-8 rounded flex items-center justify-center font-bold">6</div>
+                                    <h2 className="text-xl font-bold text-dark-berry-900">SDR Quick Checklist</h2>
+                                </div>
+                                <div className="bg-white p-4 rounded-lg border border-slate-200">
+                                    <div className="grid gap-4">
+                                        <div>
+                                            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">BEFORE CALLING</span>
+                                            <div className="space-y-2 mt-1">
+                                                <CheckItem text="Smart Presence OFF for blocks" />
+                                                <CheckItem text="Number bank has 8-10 active codes" />
+                                                <CheckItem text="Top 2-3 numbers selected from report" />
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">DURING CALLING</span>
+                                            <div className="space-y-2 mt-1">
+                                                <CheckItem text="One city at a time" />
+                                                <CheckItem text="One strong local number per block" />
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">AFTER CALLING</span>
+                                            <div className="space-y-2 mt-1">
+                                                <CheckItem text="Bench weak/spammy numbers" />
+                                                <CheckItem text="Add new metro numbers if needed" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                             </div>
+
+                        </div>
+                    </div>
+
+                    {/* Footer: Core Principles */}
+                    <div className="bg-dark-berry-900 text-white p-6 md:p-8 border-t border-berry-800 page-break">
+                        <div className="flex items-center gap-2 mb-4">
+                            <div className="text-light-berry-300"><Icon name="anchor" /></div>
+                            <h3 className="text-lg font-bold uppercase tracking-wider">Core Principles</h3>
+                        </div>
+                        <div className="grid md:grid-cols-3 gap-6">
+                            <Takeaway 
+                                title="Presence" 
+                                text="Local presence over random rotation."
+                            />
+                            <Takeaway 
+                                title="Data" 
+                                text="Data over gut feel, use Area Code Performance."
+                            />
+                            <Takeaway 
+                                title="Precision" 
+                                text="Smart Presence used as a surgical tool, not an autopilot."
+                            />
+                        </div>
+                    </div>
+
+                </div>
+                </div>
+            );
+        };
+
+        // Components
+
+        const RuleCard = ({ text }) => (
+            <div className="bg-white p-3 rounded border border-slate-200 shadow-sm flex gap-3 items-start">
+                <div className="mt-1 text-berry-800 shrink-0"><Icon name="chevron-right" size={16} /></div>
+                <p className="text-sm font-semibold text-slate-800">{text}</p>
+            </div>
+        );
+
+        const Section = ({ number, title, icon, goal, children }) => (
+            <div className="mb-8">
+                <div className="flex items-center gap-3 mb-4">
+                    <div className="bg-dark-berry-900 text-white w-8 h-8 rounded flex items-center justify-center font-bold shadow-sm shrink-0">{number}</div>
+                    <div className="flex items-center gap-2">
+                        <h2 className="text-xl font-bold text-dark-berry-900">{title}</h2>
+                        <span className="text-slate-400"><Icon name={icon} size={20} /></span>
+                    </div>
+                </div>
+                {goal && (
+                    <div className="bg-sand-50 p-3 rounded-md border-l-4 border-berry-800 mb-4 text-sm font-medium text-slate-700 italic">
+                        Goal: {goal}
+                    </div>
+                )}
+                {children}
+            </div>
+        );
+
+        const StepList = ({ items }) => (
+            <div className="space-y-4">
+                {items.map((item, idx) => (
+                    <div key={idx} className="flex gap-3">
+                        <div className="flex flex-col items-center">
+                            <div className="w-6 h-6 rounded-full bg-slate-100 text-slate-500 font-bold text-xs flex items-center justify-center border border-slate-200">
+                                {idx + 1}
+                            </div>
+                            {idx !== items.length - 1 && <div className="w-px h-full bg-slate-200 my-1"></div>}
+                        </div>
+                        <p className="text-slate-800 text-sm leading-relaxed pb-2 font-medium">{item}</p>
+                    </div>
+                ))}
+            </div>
+        );
+
+        const CheckItem = ({ text }) => (
+            <div className="flex items-center gap-2">
+                <div className="w-4 h-4 border-2 border-slate-300 rounded bg-white shrink-0"></div>
+                <span className="text-slate-700 text-sm font-medium">{text}</span>
+            </div>
+        );
+
+        const Takeaway = ({ title, text }) => (
+            <div className="bg-berry-800/20 p-4 rounded border border-berry-800/30">
+                <h4 className="font-bold text-light-berry-300 mb-2 text-sm uppercase tracking-wide">{title}</h4>
+                <p className="text-base text-white font-medium leading-snug">{text}</p>
+            </div>
+        );
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
